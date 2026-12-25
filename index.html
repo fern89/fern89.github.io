@@ -2,24 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Blog has moved</title>
-
-    <script>
-        window.location.replace(
-            "https://blog.ferns.page" +
-            window.location.pathname +
-            window.location.search +
-            window.location.hash
-        );
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page has moved</title>
 
     <noscript>
-        <meta http-equiv="refresh" content="0; url=https://blog.ferns.page/">
+        <meta http-equiv="refresh" content="3; url=https://blog.ferns.page/">
     </noscript>
 </head>
 <body>
-    <p>This blog has moved to
-        <a href="https://blog.ferns.page/">blog.ferns.page</a>.
+    <h1>The page you are trying to visit has moved.</h1>
+
+    <p>
+        The new address is
+        <a id="destination" href="https://blog.ferns.page/">
+            https://blog.ferns.page/
+        </a>.
     </p>
+
+    <p id="message">
+        Redirecting in <span id="countdown">3</span> seconds...
+    </p>
+
+    <script>
+        const url = "https://blog.ferns.page" +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash;
+
+        const destination = document.getElementById("destination");
+        destination.href = url;
+        destination.textContent = url;
+
+        let seconds = 3;
+
+        const timer = setInterval(() => {
+            seconds--;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                document.getElementById("message").textContent = "Redirecting...";
+                window.location.replace(url);
+            } else {
+                document.getElementById("countdown").textContent = seconds;
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
